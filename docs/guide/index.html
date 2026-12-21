@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dock build guides</title>
+<style>
+  :root { --fg: #16181d; --muted: #6b7280; --border: #e3e5e8; --accent: #b4531a; --paper: #f4f2ee; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font: 15px/1.55 -apple-system, Helvetica, Arial, sans-serif; color: var(--fg); background: var(--paper); }
+  main { max-width: 760px; margin: 0 auto; padding: 64px 24px 80px; }
+  h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: -.02em; }
+  .lead { margin: 0 0 30px; color: var(--muted); max-width: 600px; }
+  .guides { display: grid; gap: 14px; }
+  a { display: block; padding: 18px 20px; color: inherit; text-decoration: none; background: #fff; border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 1px 2px rgba(22, 24, 29, .06); transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease; }
+  a:hover, a:focus-visible { border-color: var(--accent); box-shadow: 0 4px 12px rgba(22, 24, 29, .10); transform: translateY(-1px); outline: none; }
+  a strong { display: block; margin-bottom: 3px; font-size: 17px; }
+  a span { color: var(--muted); }
+  footer { margin-top: 26px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Dock build guides</h1>
+  <p class="lead">Interactive diagrams for assembling the printed tray, soldering the controller board, and checking the wiring before final assembly.</p>
+  <nav class="guides" aria-label="Build guides">
+    <a href="assemble.html"><strong>Assemble the tray</strong><span>Explore the 3D insert and follow each placement step.</span></a>
+    <a href="board.html"><strong>Solder the board</strong><span>See the Gikfun board layout and the seven wire connections.</span></a>
+    <a href="breadboard.html"><strong>Check the wiring</strong><span>Use the final-pin breadboard diagram for a bench test.</span></a>
+  </nav>
+  <footer>Start with the <a href="../01-parts.md">parts list</a>, then follow the build sequence.</footer>
+</main>
+</body>
+</html>

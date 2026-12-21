@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# Xcode / XcodeGen (the project is generated from app/project.yml)
+app/*.xcodeproj/
+app/build/
+app/build-sim/
+DerivedData/
+xcuserdata/
+*.xcresult
+
+# Your own signing values (copy the settings from app/Config.xcconfig)
+app/Local.xcconfig
+
+# Swift Package Manager
+tools/fake-dock/.build/
+tools/fake-dock/*.app
+
+# Arduino
+firmware/**/build/
+
+# Slicer output
+*.gcode

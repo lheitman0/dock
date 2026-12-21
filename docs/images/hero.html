@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Dock hero</title>
+<style>
+  html, body { margin: 0; }
+  body { width: 1600px; height: 820px; background: radial-gradient(90% 120% at 78% 60%, #1c2208 0%, #0d0d0b 55%); font-family: -apple-system, "SF Pro Display", Helvetica, sans-serif; color: #fff; overflow: hidden; position: relative; }
+  .left { position: absolute; left: 96px; top: 150px; width: 640px; }
+  .icon { width: 132px; height: 132px; border-radius: 30px; box-shadow: 0 18px 50px rgba(0,0,0,.55); }
+  h1 { font-size: 112px; letter-spacing: -4px; margin: 34px 0 0; line-height: 1; }
+  .tag { font-size: 31px; line-height: 1.25; color: rgba(255,255,255,.78); margin-top: 22px; letter-spacing: -0.5px; }
+  .tag b { color: #ccff00; font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
+  .chip { font-size: 17px; padding: 8px 15px; border-radius: 20px; border: 1px solid rgba(204,255,0,.35); color: rgba(255,255,255,.85); }
+  .phones { position: absolute; right: 80px; top: 0; width: 720px; height: 820px; }
+  .phone { position: absolute; width: 250px; border-radius: 40px; padding: 8px; background: #1d1e21; box-shadow: 0 30px 70px rgba(0,0,0,.6), inset 0 0 0 1.5px #3a3b40; }
+  .phone img { width: 100%; display: block; border-radius: 33px; }
+  .p1 { left: 0; top: 165px; transform: rotate(-6deg); }
+  .p2 { left: 235px; top: 115px; z-index: 2; }
+  .p3 { left: 470px; top: 165px; transform: rotate(6deg); }
+</style>
+<div class="left">
+  <img class="icon" src="icon.png" alt="">
+  <h1>Dock</h1>
+  <div class="tag">Set your phone on the dish and your apps lock.<br><b>Build your own phone blocker.</b></div>
+  <div class="chips"><span class="chip">ESP32-C3</span><span class="chip">TMAG5273 magnet sensing</span><span class="chip">SwiftUI + Screen Time</span><span class="chip">3D printed</span><span class="chip">Open source</span></div>
+</div>
+<div class="phones">
+  <div class="phone p1"><img src="app-focusing.png" alt=""></div>
+  <div class="phone p2"><img src="app-unlock.png" alt=""></div>
+  <div class="phone p3"><img src="app-recap.png" alt=""></div>
+</div>

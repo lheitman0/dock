@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dock: breadboard wiring</title>
+<style>
+  :root { --fg: #16181d; --muted: #6b7280; --border: #c9ccd1; --error: #d14343; --warning: #ff8a33; --c1: #d14343; --c3: #e0a100; --c4: #2c5fd1; }
+  body { margin: 24px; font-family: -apple-system, Helvetica, Arial, sans-serif; color: var(--fg); background: #fff; }
+  svg { width: 100%; max-width: 1100px; height: auto; }
+  ul { max-width: 900px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 960 620" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="13" fill="var(--fg)">
+  <text x="20" y="28" font-size="15" font-weight="600">Breadboard test: dots with the same label are connected</text>
+  <g font-size="12">
+    <rect x="20" y="42" width="54" height="18" rx="9" fill="none" stroke="var(--c1)" stroke-width="2"/><text x="47" y="55" text-anchor="middle">5V</text>
+    <text x="82" y="55" fill="var(--muted)">red rail</text>
+    <rect x="150" y="42" width="54" height="18" rx="9" fill="none" stroke="var(--muted)" stroke-width="2"/><text x="177" y="55" text-anchor="middle">GND</text>
+    <text x="212" y="55" fill="var(--muted)">blue rail</text>
+    <rect x="285" y="42" width="54" height="18" rx="9" fill="none" stroke="var(--c3)" stroke-width="2"/><text x="312" y="55" text-anchor="middle">3.3V</text>
+    <text x="347" y="55" fill="var(--muted)">other red rail (keep apart from 5V)</text>
+    <rect x="590" y="42" width="64" height="18" rx="9" fill="none" stroke="var(--c4)" stroke-width="2"/><text x="622" y="55" text-anchor="middle">GPIO n</text>
+    <text x="662" y="55" fill="var(--muted)">one jumper, board pin to part</text>
+  </g>
+
+  <text x="480" y="128" text-anchor="middle" font-weight="600">ESP32-C3 SuperMini (top view)</text>
+  <rect x="450" y="138" width="60" height="22" rx="4" fill="none" stroke="var(--fg)"/>
+  <text x="480" y="153" text-anchor="middle" font-size="11">USB-C</text>
+  <rect x="380" y="160" width="200" height="280" rx="10" fill="none" stroke="var(--fg)" stroke-width="2"/>
+  <g font-size="12">
+    <circle cx="380" cy="190" r="6" fill="none" stroke="var(--border)"/><text x="394" y="194" fill="var(--muted)">5</text>
+    <circle cx="380" cy="222" r="6" fill="var(--c4)"/><text x="394" y="226">6</text>
+    <circle cx="380" cy="254" r="6" fill="var(--c4)"/><text x="394" y="258">7</text>
+    <circle cx="380" cy="286" r="6" fill="none" stroke="var(--error)"/><text x="394" y="290" fill="var(--muted)">8 boot pin</text>
+    <circle cx="380" cy="318" r="6" fill="none" stroke="var(--error)"/><text x="394" y="322" fill="var(--muted)">9 boot pin</text>
+    <circle cx="380" cy="350" r="6" fill="none" stroke="var(--border)"/><text x="394" y="354" fill="var(--muted)">10</text>
+    <circle cx="380" cy="382" r="6" fill="none" stroke="var(--border)"/><text x="394" y="386" fill="var(--muted)">20</text>
+    <circle cx="380" cy="414" r="6" fill="none" stroke="var(--border)"/><text x="394" y="418" fill="var(--muted)">21</text>
+    <circle cx="580" cy="190" r="6" fill="var(--c1)"/><text x="566" y="194" text-anchor="end">5V</text>
+    <circle cx="580" cy="222" r="6" fill="var(--muted)"/><text x="566" y="226" text-anchor="end">G</text>
+    <circle cx="580" cy="254" r="6" fill="var(--c3)"/><text x="566" y="258" text-anchor="end">3.3</text>
+    <circle cx="580" cy="286" r="6" fill="none" stroke="var(--border)"/><text x="566" y="290" text-anchor="end" fill="var(--muted)">4</text>
+    <circle cx="580" cy="318" r="6" fill="none" stroke="var(--border)"/><text x="566" y="322" text-anchor="end" fill="var(--muted)">3</text>
+    <circle cx="580" cy="350" r="6" fill="none" stroke="var(--error)"/><text x="566" y="354" text-anchor="end" fill="var(--muted)">boot pin 2</text>
+    <circle cx="580" cy="382" r="6" fill="none" stroke="var(--border)"/><text x="566" y="386" text-anchor="end" fill="var(--muted)">1</text>
+    <circle cx="580" cy="414" r="6" fill="var(--c4)"/><text x="566" y="418" text-anchor="end">0</text>
+  </g>
+  <g font-size="12" stroke-width="2">
+    <line x1="374" y1="254" x2="330" y2="254" stroke="var(--c4)"/><rect x="262" y="245" width="68" height="18" rx="9" fill="none" stroke="var(--c4)"/><text x="296" y="258" text-anchor="middle" stroke="none">GPIO 7</text>
+    <line x1="374" y1="222" x2="330" y2="222" stroke="var(--c4)"/><rect x="262" y="213" width="68" height="18" rx="9" fill="none" stroke="var(--c4)"/><text x="296" y="226" text-anchor="middle" stroke="none">GPIO 6</text>
+    <line x1="586" y1="190" x2="620" y2="190" stroke="var(--c1)"/><rect x="620" y="181" width="54" height="18" rx="9" fill="none" stroke="var(--c1)"/><text x="647" y="194" text-anchor="middle" stroke="none">5V</text>
+    <line x1="586" y1="222" x2="620" y2="222" stroke="var(--muted)"/><rect x="620" y="213" width="54" height="18" rx="9" fill="none" stroke="var(--muted)"/><text x="647" y="226" text-anchor="middle" stroke="none">GND</text>
+    <line x1="586" y1="254" x2="620" y2="254" stroke="var(--c3)"/><rect x="620" y="245" width="54" height="18" rx="9" fill="none" stroke="var(--c3)"/><text x="647" y="258" text-anchor="middle" stroke="none">3.3V</text>
+    <line x1="586" y1="414" x2="620" y2="414" stroke="var(--c4)"/><rect x="620" y="405" width="68" height="18" rx="9" fill="none" stroke="var(--c4)"/><text x="654" y="418" text-anchor="middle" stroke="none">GPIO 0</text>
+  </g>
+
+  <rect x="20" y="250" width="234" height="150" rx="10" fill="none" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="34" y="274" font-weight="600">TMAG5273 module</text>
+  <text x="34" y="292" font-size="12" fill="var(--muted)">taped under the middle of the dish</text>
+  <g font-size="12" stroke-width="2">
+    <text x="34" y="320">VCC</text><line x1="72" y1="316" x2="150" y2="316" stroke="var(--c3)"/><rect x="150" y="307" width="54" height="18" rx="9" fill="none" stroke="var(--c3)"/><text x="177" y="320" text-anchor="middle" stroke="none">3.3V</text>
+    <text x="34" y="344">GND</text><line x1="72" y1="340" x2="150" y2="340" stroke="var(--muted)"/><rect x="150" y="331" width="54" height="18" rx="9" fill="none" stroke="var(--muted)"/><text x="177" y="344" text-anchor="middle" stroke="none">GND</text>
+    <text x="34" y="368">SDA</text><line x1="72" y1="364" x2="150" y2="364" stroke="var(--c4)"/><rect x="150" y="355" width="68" height="18" rx="9" fill="none" stroke="var(--c4)"/><text x="184" y="368" text-anchor="middle" stroke="none">GPIO 7</text>
+    <text x="34" y="392">SCL</text><line x1="72" y1="388" x2="150" y2="388" stroke="var(--c4)"/><rect x="150" y="379" width="68" height="18" rx="9" fill="none" stroke="var(--c4)"/><text x="184" y="392" text-anchor="middle" stroke="none">GPIO 6</text>
+  </g>
+
+  <rect x="715" y="80" width="225" height="145" rx="10" fill="none" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="729" y="112" font-weight="600">Final sensor</text>
+  <text x="729" y="138" font-size="12" fill="var(--muted)">TMAG5273 only</text>
+  <text x="729" y="160" font-size="12" fill="var(--muted)">SDA → GPIO 7</text>
+  <text x="729" y="182" font-size="12" fill="var(--muted)">SCL → GPIO 6</text>
+  <text x="729" y="204" font-size="12" fill="var(--muted)">VCC → 3.3V · GND → GND</text>
+
+  <rect x="300" y="470" width="400" height="130" rx="10" fill="none" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="314" y="494" font-weight="600">Dual MOSFET module</text>
+  <text x="314" y="511" font-size="12" fill="var(--muted)">signal pins</text>
+  <g font-size="12" stroke-width="2">
+    <text x="314" y="536">TRIG/PWM</text><rect x="390" y="524" width="68" height="18" rx="9" fill="none" stroke="var(--c4)"/><text x="424" y="537" text-anchor="middle" stroke="none">GPIO 0</text>
+    <text x="314" y="562">GND</text><rect x="390" y="550" width="54" height="18" rx="9" fill="none" stroke="var(--muted)"/><text x="417" y="563" text-anchor="middle" stroke="none">GND</text>
+  </g>
+  <text x="500" y="511" font-size="12" fill="var(--muted)">screw terminals</text>
+  <g font-size="12" stroke-width="2">
+    <text x="500" y="536">VIN+</text><rect x="540" y="524" width="54" height="18" rx="9" fill="none" stroke="var(--c1)"/><text x="567" y="537" text-anchor="middle" stroke="none">5V</text>
+    <text x="500" y="562">VIN−</text><rect x="540" y="550" width="54" height="18" rx="9" fill="none" stroke="var(--muted)"/><text x="567" y="563" text-anchor="middle" stroke="none">GND</text>
+    <text x="610" y="536">OUT+</text><line x1="650" y1="532" x2="745" y2="532" stroke="var(--warning)"/>
+    <text x="610" y="562">OUT−</text><line x1="650" y1="558" x2="745" y2="558" stroke="var(--fg)"/>
+  </g>
+  <rect x="745" y="520" width="195" height="50" rx="8" fill="none" stroke="var(--warning)" stroke-width="2"/>
+  <rect x="760" y="538" width="165" height="14" rx="7" fill="var(--warning)" opacity="0.8"/>
+  <text x="752" y="534" font-size="11">+</text><text x="752" y="566" font-size="11">−</text>
+  <text x="842" y="592" text-anchor="middle" font-size="12" fill="var(--muted)">orange COB strip</text>
+</svg>
+<ul>
+  <li>Go by the labels printed on your SuperMini if they differ from this layout; some copies are mirrored.</li>
+  <li>TMAG5273 on 3.3V only, never 5V. Leave GPIO 2, 8 and 9 empty (boot pins).</li>
+  <li>Test order: bare board first, then the TMAG5273 taped under the dish, then the strip on its own USB plug. The MOSFET/strip wiring can wait.</li>
+</ul>
+</body>
+</html>

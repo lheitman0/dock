@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dock: soldering the board</title>
+<style>
+  :root { --fg: #16181d; --muted: #6b7280; --border: #e3e5e8; --accent: #b4531a; --ok: #1f7a4d; }
+  body { margin: 0; font: 15px/1.55 -apple-system, Helvetica, Arial, sans-serif; color: var(--fg); background: #fff; }
+  main { max-width: 940px; margin: 0 auto; padding: 30px 24px 70px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 34px 0 8px; padding-top: 16px; border-top: 1px solid var(--border); }
+  h2 span { color: var(--accent); margin-right: 6px; }
+  .lead { color: var(--muted); margin: 0 0 14px; }
+  .cap { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+  svg { width: 100%; height: auto; display: block; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; }
+  .pass { border-left: 3px solid var(--ok); padding: 6px 12px; background: #f3faf6; margin: 10px 0; }
+  .note { border-left: 3px solid var(--accent); padding: 6px 12px; background: #fdf6f1; margin: 10px 0; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+<h1>Soldering the board</h1>
+<p class="lead">Only the SuperMini gets soldered onto the Gikfun board. The sensor and the light module stay off it: seven wires run from the board to them (female jumper ends onto the sensor's pins, bare ends into the light module's screw terminals). Where it all sits in the tray: <a href="assemble.html">3D guide</a>.</p>
+
+<h2>How the Gikfun board connects</h2>
+<p>It's the same as your breadboard, drawn from Gikfun's own layout drawing: 17 strips across the board, each strip split by the centre channel into two banks of <b>5 connected holes</b>. The two inner holes are 0.3" apart, and the SuperMini's two pin rows are 0.6" apart, so it straddles the channel with each pin in its own strip. Anything soldered into another hole of a pin's 5-hole strip is connected to that pin through the copper underneath.</p>
+
+<svg viewBox="-10 -3.2 40 20.6" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <!-- board: 1.8 x 1.3 in = 18 x 13 pitches; 17 strips at x = 1..17; back bank y = 1..5, front bank y = 8..12 -->
+  <rect x="0" y="0" width="18" height="13" rx="0.3" fill="#e2452f"/>
+  <!-- used 5-hole strips, highlighted -->
+  <g fill="#fff" opacity="0.35">
+    <rect x="2.5" y="7.5" width="1" height="5" rx="0.2"/><rect x="7.5" y="7.5" width="1" height="5" rx="0.2"/><rect x="8.5" y="7.5" width="1" height="5" rx="0.2"/><rect x="9.5" y="7.5" width="1" height="5" rx="0.2"/>
+    <rect x="7.5" y="0.5" width="1" height="5" rx="0.2"/><rect x="8.5" y="0.5" width="1" height="5" rx="0.2"/>
+  </g>
+  <g id="holes"></g>
+  <!-- mounting holes in the channel -->
+  <g fill="#f3d27a" stroke="#c99a2e" stroke-width="0.08"><circle cx="1.75" cy="6.5" r="0.55"/><circle cx="16.25" cy="6.5" r="0.55"/></g>
+  <text x="13.6" y="6.68" font-size="0.42" fill="#fff" text-anchor="middle">centre channel</text>
+  <!-- SuperMini: 22.52 x 18 mm, pins in strips 3-10; front pins 4th hole from the front edge, back pins in the middle hole -->
+  <rect x="2.45" y="2.46" width="8.87" height="7.08" rx="0.25" fill="#151515" opacity="0.9"/>
+  <rect x="10.95" y="4.75" width="1.0" height="2.5" rx="0.2" fill="#c9ccd1"/>
+  <text x="6.9" y="5.95" font-size="0.62" fill="#fff" text-anchor="middle" font-weight="700">SuperMini</text>
+  <text x="6.9" y="6.6" font-size="0.36" fill="#c9ccd1" text-anchor="middle">chip side up · USB-C toward the middle</text>
+  <g fill="#c9ccd1"><circle cx="3" cy="9" r="0.26"/><circle cx="4" cy="9" r="0.26"/><circle cx="5" cy="9" r="0.26"/><circle cx="6" cy="9" r="0.26"/><circle cx="7" cy="9" r="0.26"/><circle cx="8" cy="9" r="0.26"/><circle cx="9" cy="9" r="0.26"/><circle cx="10" cy="9" r="0.26"/>
+    <circle cx="3" cy="3" r="0.26"/><circle cx="4" cy="3" r="0.26"/><circle cx="5" cy="3" r="0.26"/><circle cx="6" cy="3" r="0.26"/><circle cx="7" cy="3" r="0.26"/><circle cx="8" cy="3" r="0.26"/><circle cx="9" cy="3" r="0.26"/><circle cx="10" cy="3" r="0.26"/></g>
+  <g font-size="0.36" fill="#fff" text-anchor="middle" font-weight="700">
+    <text x="3" y="8.35">0</text><text x="4" y="8.35">1</text><text x="5" y="8.35">2</text><text x="6" y="8.35">3</text><text x="7" y="8.35">4</text><text x="8" y="8.35">3.3</text><text x="9" y="8.35">G</text><text x="10" y="8.35">5V</text>
+    <text x="3" y="3.95">21</text><text x="4" y="3.95">20</text><text x="5" y="3.95">10</text><text x="6" y="3.95">9</text><text x="7" y="3.95">8</text><text x="8" y="3.95">7</text><text x="9" y="3.95">6</text><text x="10" y="3.95">5</text>
+  </g>
+  <!-- wires: each in a free hole of its pin's strip, routed off the board to its label -->
+  <g fill="none" stroke-width="0.22" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 10 12 V 13.7 H 19" stroke="#d72638"/>
+    <path d="M 9 12 V 14.4 H 19" stroke="#222"/>
+    <path d="M 9 11 L 8.5 11.5 V 15.1 H 19" stroke="#666"/>
+    <path d="M 8 12 V 15.8 H 19" stroke="#f08a24"/>
+    <path d="M 3 12 V 16.5 H 19" stroke="#e0b000"/>
+    <path d="M 8 1 V -1.3 H 19" stroke="#2c5fd1"/>
+    <path d="M 9 1 V -0.6 H 19" stroke="#1f9d55"/>
+  </g>
+  <g fill="#fff" stroke="#16181d" stroke-width="0.07">
+    <circle cx="10" cy="12" r="0.3"/><circle cx="9" cy="12" r="0.3"/><circle cx="9" cy="11" r="0.3"/><circle cx="8" cy="12" r="0.3"/><circle cx="3" cy="12" r="0.3"/><circle cx="8" cy="1" r="0.3"/><circle cx="9" cy="1" r="0.3"/>
+  </g>
+  <g font-size="0.5" fill="#16181d">
+    <text x="19.3" y="13.86">5V → light module VIN+</text>
+    <text x="19.3" y="14.56">G → light module VIN− (with its signal GND)</text>
+    <text x="19.3" y="15.26">G → sensor GND</text>
+    <text x="19.3" y="15.96">3.3 → sensor VCC</text>
+    <text x="19.3" y="16.66">0 → light module TRIG (the yellow wire)</text>
+    <text x="19.3" y="-0.44">6 → sensor SCL</text>
+    <text x="19.3" y="-1.14">7 → sensor SDA</text>
+  </g>
+  <!-- side notes -->
+  <g font-size="0.42" fill="#6b7280" text-anchor="end">
+    <text x="-0.4" y="1.15">back edge</text>
+    <text x="-0.4" y="3.15">back pins: middle hole</text>
+    <text x="-0.4" y="9.15">front pins: 4th hole in</text>
+    <text x="-0.4" y="9.7">from the front edge</text>
+    <text x="-0.4" y="12.15">front edge (cord notch side)</text>
+  </g>
+  <g stroke="#6b7280" stroke-width="0.05" fill="none"><path d="M 0.6 13.35 H 2.4"/><path d="M 0.6 13.2 V 13.5"/><path d="M 2.4 13.2 V 13.5"/></g>
+  <text x="1.5" y="14.0" font-size="0.4" fill="#6b7280" text-anchor="middle">2 strips empty</text>
+</svg>
+<script>
+  // 17 strips (x = 1..17); each has 5 holes in the back bank (y = 1..5) and 5 in the front bank (y = 8..12).
+  const g = document.getElementById("holes"), NS = "http://www.w3.org/2000/svg";
+  for (let x = 1; x <= 17; x++) for (const y of [1, 2, 3, 4, 5, 8, 9, 10, 11, 12]) {
+    for (const [r, fill] of [[0.36, "#f3d27a"], [0.15, "#7a2a1f"]]) {
+      const c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", r); c.setAttribute("fill", fill);
+      g.appendChild(c);
+    }
+  }
+</script>
+<p class="cap">Top view, to scale. The pale bands are the 5-hole strips in use: a pin and its wire share a strip. White dots are where the wires go. The hole right beside the SuperMini's edge in each strip is tight to reach, so it stays spare.</p>
+
+<h2>How a wire joins a pin</h2>
+<p>Not on the pin itself: each wire goes <b>down through a free hole in the same strip, from the top</b>, and gets soldered on the underside like the pins. The copper strip under the board does the connecting.</p>
+<svg viewBox="0 0 64 25" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <!-- one 5-hole strip in cross-section, channel side on the left; mm units -->
+  <rect x="7" y="15" width="16.5" height="1.6" fill="#e2452f"/>
+  <rect x="7" y="16.6" width="16.5" height="0.35" fill="#d9a83a"/>
+  <g fill="#fff">
+    <rect x="9.55" y="15" width="0.9" height="1.95"/><rect x="12.09" y="15" width="0.9" height="1.95"/><rect x="14.63" y="15" width="0.9" height="1.95"/><rect x="17.17" y="15" width="0.9" height="1.95"/><rect x="19.71" y="15" width="0.9" height="1.95"/>
+  </g>
+  <g fill="#d9a83a">
+    <rect x="9.35" y="15" width="0.2" height="1.95"/><rect x="10.45" y="15" width="0.2" height="1.95"/><rect x="11.89" y="15" width="0.2" height="1.95"/><rect x="12.99" y="15" width="0.2" height="1.95"/>
+    <rect x="14.43" y="15" width="0.2" height="1.95"/><rect x="15.53" y="15" width="0.2" height="1.95"/><rect x="16.97" y="15" width="0.2" height="1.95"/><rect x="18.07" y="15" width="0.2" height="1.95"/>
+    <rect x="19.51" y="15" width="0.2" height="1.95"/><rect x="20.61" y="15" width="0.2" height="1.95"/>
+  </g>
+  <!-- SuperMini edge on its header spacer -->
+  <rect x="1" y="10.9" width="13.92" height="1.6" fill="#151515"/>
+  <rect x="11.27" y="12.5" width="2.54" height="2.5" fill="#26272b"/>
+  <rect x="12.29" y="9.6" width="0.5" height="8.3" fill="#d8b23c"/>
+  <path d="M 11.4 10.9 C 12 10.8 12.2 10.3 12.29 9.8 L 12.79 9.8 C 12.9 10.3 13.1 10.8 13.7 10.9 Z" fill="#c4c8cd" stroke="#9aa0a7" stroke-width="0.05"/>
+  <path d="M 11.5 16.95 C 12.1 17.05 12.25 17.5 12.29 17.9 L 12.79 17.9 C 12.83 17.5 12.98 17.05 13.6 16.95 Z" fill="#c4c8cd" stroke="#9aa0a7" stroke-width="0.05"/>
+  <rect x="12.29" y="17.9" width="0.5" height="2.6" fill="#d8b23c" opacity="0.35"/>
+  <path d="M 11.4 18.1 H 13.7" stroke="#b42318" stroke-width="0.12" stroke-dasharray="0.4 0.25"/>
+  <!-- wire in the outer hole -->
+  <path d="M 20.16 2 V 13.8" stroke="#f08a24" stroke-width="1.3" stroke-linecap="round"/>
+  <rect x="19.96" y="13.8" width="0.4" height="4.0" fill="#c87533"/>
+  <path d="M 18.9 16.95 C 19.5 17.05 19.8 17.4 19.96 17.8 L 20.36 17.8 C 20.52 17.4 20.8 17.05 21.4 16.95 Z" fill="#c4c8cd" stroke="#9aa0a7" stroke-width="0.05"/>
+  <!-- labels -->
+  <g font-size="1.05" fill="#16181d">
+    <text x="27" y="4.2">wire: in from the top, through a free hole</text>
+    <text x="27" y="5.6">of the same strip (3 mm bare end)</text>
+    <text x="1" y="8.4">SuperMini pin, on its black spacer</text>
+    <text x="27" y="19.0">solder both on the underside</text>
+    <text x="27" y="21.2">copper strip under the board: joins all 5 holes</text>
+    <text x="27" y="23.4" fill="#b42318">clip the pin ends flush (the board sits on 4 mm posts)</text>
+  </g>
+  <g stroke="#9aa0a7" stroke-width="0.08" fill="none">
+    <path d="M 26.6 4.8 H 20.9"/><path d="M 9 8.8 L 12.1 9.9"/><path d="M 26.6 18.6 L 21.5 17.4"/><path d="M 26.6 20.8 L 22.8 17.1"/><path d="M 26.6 23.0 L 13.9 18.2"/>
+  </g>
+  <g font-size="0.9" fill="#6b7280" text-anchor="middle">
+    <text x="5" y="14.4">← channel side</text>
+    <text x="17.62" y="14.4">spare</text>
+  </g>
+</svg>
+<p class="cap">Cross-section through one front strip, to scale (mm).</p>
+
+<h2><span>1</span>Dry-fit the SuperMini (no solder yet)</h2>
+<ul>
+  <li>Chip side up, <b>USB-C pointing toward the middle of the board</b>, at one end: leave the <b>first 2 strips empty</b>. The tray's corner posts sit under them, so nothing may be soldered there.</li>
+  <li>The <b>5V / G / 3.3</b> row goes into the front bank, in the <b>4th hole in from the front edge</b>. The other row (5, 6…) then drops into the <b>middle hole</b> of the back bank by itself. That leaves 3 free holes outside each front pin and 2 outside each back pin.</li>
+  <li>The pins should drop in without bending. Go by the labels printed on your SuperMini if they differ from the drawing.</li>
+</ul>
+
+<h2><span>2</span>Solder the 16 pins</h2>
+<p>Flip the pair over, holding the SuperMini against the board, and solder each pin underneath. Use the soldering guidance in <a href="https://github.com/lheitman0/dock/blob/main/docs/03-solder.md">the soldering guide</a>: two opposite corners first, check it sits flat, then the rest. Then <b>clip the pin ends flush</b>.</p>
+<div class="pass">Pass: 16 shiny cones, no solder joining two holes, SuperMini flat. Power it from a USB-C charger and verify it starts before any wires go on.</div>
+
+<h2><span>3</span>The seven wires</h2>
+<p>Cut seven jumpers to about 15 cm and strip 3 mm off the cut end. Each goes into the white-dot hole of its pin's strip, from the top, and is soldered underneath. Use the outer holes first. G gets two wires, in two holes of its strip.</p>
+<table>
+  <tr><th>Wire</th><th>Far end</th></tr>
+  <tr><td><span class="sw" style="background:#f08a24"></span>3.3 → sensor VCC</td><td rowspan="4">Solder onto the sensor's long pin underneath, with heat-shrink over each joint. Then reflow each pin <b>on top</b> of the sensor, so the solder wets the pad all round: heat from the wire joint can loosen it.</td></tr>
+  <tr><td><span class="sw" style="background:#666"></span>G → sensor GND</td></tr>
+  <tr><td><span class="sw" style="background:#2c5fd1"></span>7 → sensor SDA</td></tr>
+  <tr><td><span class="sw" style="background:#1f9d55"></span>6 → sensor SCL</td></tr>
+  <tr><td><span class="sw" style="background:#d72638"></span>5V → light module VIN+</td><td rowspan="2">Strip 5 mm, twist, clamp in the screw terminal. Twist the module's signal-GND wire together with the VIN− wire and clamp both in VIN−.</td></tr>
+  <tr><td><span class="sw" style="background:#222"></span>G → light module VIN−</td></tr>
+  <tr><td><span class="sw" style="background:#e0b000"></span>0 → light module TRIG</td><td>The yellow wire already on the module: solder its other end here.</td></tr>
+</table>
+<div class="note">Before plugging in, check the 3.3 wire really sits in the 3.3 strip: the sensor must get 3.3, never 5V.</div>
+
+<h2><span>4</span>Bench test, before it goes in the tray</h2>
+<p>Connect the sensor and the light module, plug the USB-C into a charger, and verify that the board finds the sensor and fades the light (test steps 2, 3, 6 and 9 in <a href="https://github.com/lheitman0/dock/blob/main/docs/07-tune-and-test.md">the test guide</a>). If one fails now, inspect the corresponding wire joint.</p>
+
+<h2><span>5</span>Into the tray</h2>
+<p>Board into the left pocket on its four posts, USB-C toward the tower; then the rest as in the <a href="assemble.html">3D guide</a>.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,5 @@
+// Your 10-character Apple team ID.
+DEVELOPMENT_TEAM =
+// Reverse-DNS prefix you own.
+BUNDLE_ID_PREFIX = com.example
+#include? "Local.xcconfig"

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dock: what goes where in the insert</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --fg: #16181d; --muted: #6b7280; --border: #e3e5e8; --accent: #b4531a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: flex; font: 14px/1.5 -apple-system, Helvetica, Arial, sans-serif; color: var(--fg); background: #fff; }
+  #view { flex: 1; position: relative; background: #f4f2ee; }
+  #view canvas { display: block; }
+  aside { width: 380px; border-left: 1px solid var(--border); overflow-y: auto; padding: 20px 20px 40px; }
+  h1 { font-size: 19px; margin: 0 0 2px; }
+  .lead { color: var(--muted); margin: 0 0 14px; font-size: 13px; }
+  .controls { display: grid; grid-template-columns: auto 1fr; gap: 8px 10px; align-items: center; margin-bottom: 16px; font-size: 13px; }
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; background: #fff; padding: 4px 10px; font: inherit; cursor: pointer; color: var(--muted); }
+  .seg button.on { background: var(--fg); color: #fff; }
+  ol { list-style: none; padding: 0; margin: 0; }
+  ol li { border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; margin: 8px 0; cursor: pointer; }
+  ol li.on { border-color: var(--accent); background: #fdf6f1; }
+  ol li b { display: block; font-size: 14px; }
+  ol li .n { color: var(--accent); font-weight: 700; margin-right: 6px; }
+  ol li p { margin: 4px 0 0; color: #3c4048; font-size: 13px; display: none; }
+  ol li.on p { display: block; }
+  h2 { font-size: 14px; margin: 20px 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  td { padding: 5px 4px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .label { font: 600 12px -apple-system, Helvetica, Arial, sans-serif; background: rgba(22, 24, 29, .86); color: #fff; padding: 3px 7px; border-radius: 6px; white-space: nowrap; pointer-events: none; }
+  .label .n { color: #f6b27a; margin-right: 4px; }
+  #status { position: absolute; left: 12px; bottom: 10px; color: var(--muted); font-size: 12px; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="view"><div id="status">Loading the model…</div></div>
+<aside>
+  <h1>What goes where in the insert</h1>
+  <p class="lead">Built from the same model the print came from, to scale. Drag to turn it, scroll to zoom. Click a step to see its part.</p>
+  <div class="controls">
+    <span>Dish</span>
+    <span class="seg" id="dish"><button data-v="off" class="on">Hidden</button><button data-v="cut">Cut away</button><button data-v="on">On</button></span>
+    <span>Explode</span>
+    <input type="range" id="explode" min="0" max="1" step="0.01" value="0">
+    <span>Glow</span>
+    <span class="seg" id="glow"><button data-v="off" class="on">Off</button><button data-v="on">On</button></span>
+  </div>
+  <ol id="steps"></ol>
+  <h2>Wiring (SuperMini pins)</h2>
+  <table>
+    <tr><td>Sensor VCC · GND · SDA · SCL</td><td>3.3 · G · 7 · 6</td></tr>
+    <tr><td>Light module TRIG/PWM · GND</td><td>0 · G</td></tr>
+    <tr><td>Light module VIN+ · VIN−</td><td>5V · G</td></tr>
+    <tr><td>Light module OUT+ · OUT−</td><td>Strip + · Strip −</td></tr>
+  </table>
+  <p class="lead" style="margin-top:10px">The final build uses one TMAG5273 to sense the phone through the dish. On the Gikfun board, use one row as the 5V line and one as G.</p>
+</aside>
+<script type="module" src="./assemble.js"></script>
+</body>
+</html>
